@@ -19,7 +19,17 @@ export function MovingBorderContainer({
     duration,
     className,
     ...otherProps
-}: any) {
+}: {
+    borderRadius?: string;
+    children: React.ReactNode;
+    as?: React.ElementType;
+    containerClassName?: string;
+    borderClassName?: string;
+    duration?: number;
+    className?: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    [key: string]: any;
+}) {
     return (
         <Component
             className={cn(
@@ -66,8 +76,15 @@ export const MovingBorder = ({
     rx,
     ry,
     ...otherProps
-}: any) => {
-    const pathRef = useRef<any>();
+}: {
+    children: React.ReactNode;
+    duration?: number;
+    rx?: string;
+    ry?: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    [key: string]: any;
+}) => {
+    const pathRef = useRef<SVGRectElement>(null);
     const progress = useMotionValue<number>(0);
 
     useAnimationFrame((time) => {

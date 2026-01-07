@@ -24,27 +24,27 @@ export const InfiniteMovingCards = ({
     const scrollerRef = React.useRef<HTMLUListElement>(null);
 
     useEffect(() => {
+        function addAnimation() {
+            if (containerRef.current && scrollerRef.current) {
+                const scrollerContent = Array.from(scrollerRef.current.children);
+
+                scrollerContent.forEach((item) => {
+                    const duplicatedItem = item.cloneNode(true);
+                    if (scrollerRef.current) {
+                        scrollerRef.current.appendChild(duplicatedItem);
+                    }
+                });
+
+                getDirection();
+                getSpeed();
+                setStart(true);
+            }
+        }
         addAnimation();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const [start, setStart] = useState(false);
-
-    function addAnimation() {
-        if (containerRef.current && scrollerRef.current) {
-            const scrollerContent = Array.from(scrollerRef.current.children);
-
-            scrollerContent.forEach((item) => {
-                const duplicatedItem = item.cloneNode(true);
-                if (scrollerRef.current) {
-                    scrollerRef.current.appendChild(duplicatedItem);
-                }
-            });
-
-            getDirection();
-            getSpeed();
-            setStart(true);
-        }
-    }
 
     const getDirection = () => {
         if (containerRef.current) {
@@ -105,7 +105,7 @@ export const InfiniteMovingCards = ({
                                 className="user-select-none -z-1 pointer-events-none absolute -left-0.5 -top-0.5 h-[calc(100%_+_4px)] w-[calc(100%_+_4px)]"
                             ></div>
                             <span className=" relative z-20 text-sm leading-[1.6] text-gray-100 font-light italic">
-                                "{item.quote}"
+                                &quot;{item.quote}&quot;
                             </span>
                             <div className="relative z-20 mt-6 flex flex-row items-center">
                                 <span className="flex flex-col gap-1">

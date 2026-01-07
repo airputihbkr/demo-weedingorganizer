@@ -8,6 +8,7 @@ import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { MovingBorderContainer } from "@/components/ui/moving-border";
 import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards";
 import { Heart, Star, CheckCircle, Home as HomeIcon, Briefcase, Calendar } from "lucide-react";
+import Image from "next/image";
 
 export default function Home() {
   const navItems = [
@@ -61,7 +62,12 @@ export default function Home() {
       <section className="py-32 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
         <div className="relative h-[500px] w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl group">
           <div className="absolute inset-0 bg-gold/10 mix-blend-overlay z-10 pointer-events-none" />
-          <img src="/hero-bg.png" alt="Atmosphere" className="object-cover w-full h-full group-hover:scale-105 transition duration-1000 ease-out" />
+          <Image
+            src="/hero-bg.png"
+            alt="Atmosphere"
+            fill
+            className="object-cover w-full h-full group-hover:scale-105 transition duration-1000 ease-out"
+          />
         </div>
         <div className="space-y-8">
           <h2 className="text-4xl md:text-6xl font-serif text-white leading-tight">Filosofi <span className="text-gold italic">Kemewahan</span></h2>
